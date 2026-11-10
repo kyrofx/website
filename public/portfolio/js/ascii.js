@@ -5,6 +5,9 @@
   const site = document.querySelector('.site');
   const routes = new Set(['/', '/projects', '/about', '/contact', '/ca', '/ca/projects', '/ca/about', '/ca/contact']);
   const clamp = (value) => Math.max(0, Math.min(1, value));
+  // The long entrance assembles in the site's spectrum and settles to ink.
+  const spectrum = [[7, 141, 112], [38, 206, 170], [152, 232, 193], [123, 173, 226], [80, 73, 204], [61, 26, 120]];
+  const towardInk = (amount) => spectrum.map((rgb) => `rgb(${rgb.map((channel) => Math.round(channel + (17 - channel) * amount)).join(',')})`);
   let active = null;
   let navigating = false;
   let departureCanvas = null;
@@ -89,6 +92,11 @@
     if (nameplate) {
       const rect = nameplate.getBoundingClientRect();
       context.fillRect(rect.left, rect.bottom - 5, rect.width, 5);
+    }
+    const footer = site.querySelector('.site-footer');
+    if (footer) {
+      const rect = footer.getBoundingClientRect();
+      if (rect.top < height) context.fillRect(rect.left, rect.top, rect.width, 2);
     }
     const pixels = context.getImageData(0, 0, columns, rows).data;
     const cells = [];
@@ -181,6 +189,8 @@
             context.font = `${cellHeight - 1}px "Courier New", monospace`;
             context.textBaseline = 'top';
             context.fillStyle = '#111';
+            const colours = duration > 1000 && progress < .7 ? towardInk(clamp((progress - .3) / .4)) : null;
+            let fill = '#111';
             for (const cell of cells) {
               const screenX = centerX + (cell.x - centerX) * zoom;
               const screenY = centerY + (cell.y - centerY) * zoom;
@@ -194,6 +204,8 @@
               const index = Math.min(glyphs.length - 1, Math.floor(density * glyphs.length));
               // Character variation slows to a stable rendering before the dissolve.
               const char = progress < .5 && cell.seed > progress ? glyphs[(index + Math.floor(progress * 18)) % glyphs.length] : glyphs[index];
+              const next = colours ? colours[Math.min(5, Math.floor(cell.x / width * 6))] : '#111';
+              if (next !== fill) { fill = next; context.fillStyle = fill; }
               context.globalAlpha = .45 + density * .55;
               context.fillText(char, cell.x, cell.y);
             }

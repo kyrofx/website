@@ -88,7 +88,8 @@ class StaticSiteTests(unittest.TestCase):
                 doc = Document(html)
                 for tag, attrs in doc.tags:
                     if tag == 'p':
-                        self.assertEqual(attrs.get('role'), 'status')
+                        # Paragraphs exist only as status lines and inside project write-ups.
+                        self.assertTrue(attrs.get('role') == 'status' or attrs.get('class') == 'post-text', attrs)
                 self.assertNotIn('eyebrow', html)
                 self.assertNotIn('data-dial', html)
                 self.assertNotIn('Always curious', html)
