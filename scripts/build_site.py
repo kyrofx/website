@@ -19,7 +19,7 @@ COPY = {
         'all': 'all', 'all_projects': 'all projects', 'results': 'projects', 'result': 'project',
         'location_label': 'location', 'location': 'SF Bay Area & VA',
         'studying': 'studying', 'studies': 'Engineering, with a focus on electronics and embedded systems',
-        'experience': 'experience', 'experience_value': 'Led electrical integration on competition robots. Built firmware for a motion-sensing prototype.',
+        'experience': 'experience', 'experience_value': 'Former Team 254 president. Now developing power and control electronics for Canopy at VT CRO.',
         'code': 'code', 'systems': 'hardware', 'systems_value': 'Power distribution · CAN · sensor bring-up',
         'homelab': 'homelab', 'cores': 'cores', 'threads': 'threads',
         'cuda': 'CUDA cores', 'onboard_memory': 'onboard memory',
@@ -28,11 +28,11 @@ COPY = {
         'copy_failure': 'Copy unavailable. Select the email address to copy it.',
         'replay': 'replay intro', 'replay_label': 'Replay the ASCII intro animation',
         'foot_language': 'Català',
-        'kinds': {'robotics': 'robotics', 'instrumentation': 'sensors', 'audio': 'audio', 'tooling': 'tooling',
-                  'identity': 'identity', 'electronics': 'electronics', 'embedded': 'embedded', 'forms': 'forms'},
+        'kinds': {'robotics': 'robotics', 'frc': 'FIRST Robotics', 'audio': 'audio',
+                  'identity': 'identity', 'electronics': 'electronics'},
         'close': 'close', 'source': 'source on github', 'previous': 'previous', 'next': 'next',
         'intro': 'the project',
-        'now': 'now', 'now_rows': [('designing', 'USB-C light', 'ambient-light'), ('on the bench', 'ESP32 sensors', 'sensor-monitor')],
+        'now': 'now', 'now_rows': [('robotics', 'Canopy', 'vt-cro-canopy'), ('designing', 'USB-C light', 'ambient-light')],
     },
     'ca': {
         'nav': ['inici', 'projectes', 'sobre mi', 'contacte'],
@@ -40,7 +40,7 @@ COPY = {
         'all': 'tots', 'all_projects': 'tots els projectes', 'results': 'projectes', 'result': 'projecte',
         'location_label': 'ubicació', 'location': 'Badia de San Francisco i Virgínia',
         'studying': 'estudis', 'studies': 'Enginyeria, amb especial interès per l’electrònica i els sistemes encastats',
-        'experience': 'experiència', 'experience_value': 'He dirigit la integració elèctrica de robots de competició i he desenvolupat el microprogramari d’un prototip de detecció de moviment.',
+        'experience': 'experiència', 'experience_value': 'Vaig presidir el Team 254. Ara desenvolupo l’electrònica de potència i control de Canopy a VT CRO.',
         'code': 'codi', 'systems': 'maquinari', 'systems_value': 'Distribució elèctrica · CAN · posada en marxa de sensors',
         'homelab': 'laboratori domèstic', 'cores': 'nuclis', 'threads': 'fils',
         'cuda': 'nuclis CUDA', 'onboard_memory': 'memòria integrada',
@@ -49,11 +49,11 @@ COPY = {
         'copy_failure': 'No s’ha pogut copiar. Selecciona l’adreça de correu per copiar-la.',
         'replay': 'repeteix', 'replay_label': 'Repeteix l’animació d’introducció ASCII',
         'foot_language': 'English',
-        'kinds': {'robotics': 'robòtica', 'instrumentation': 'sensors', 'audio': 'àudio', 'tooling': 'eines',
-                  'identity': 'identitat', 'electronics': 'electrònica', 'embedded': 'sist. encastats', 'forms': 'formularis'},
+        'kinds': {'robotics': 'robòtica', 'frc': 'FIRST Robotics', 'audio': 'àudio',
+                  'identity': 'identitat', 'electronics': 'electrònica'},
         'close': 'tanca', 'source': 'codi a github', 'previous': 'anterior', 'next': 'següent',
         'intro': 'el projecte',
-        'now': 'ara', 'now_rows': [('en disseny', 'llum USB-C', 'ambient-light'), ('al banc de proves', 'sensors ESP32', 'sensor-monitor')],
+        'now': 'ara', 'now_rows': [('robòtica', 'Canopy', 'vt-cro-canopy'), ('en disseny', 'llum USB-C', 'ambient-light')],
     },
 }
 
@@ -94,7 +94,11 @@ def posts(lang):
         figures = ''.join(f'''<figure><img src="/img/{fig['file']}" width="{fig['width']}" height="{fig['height']}"
             alt="{escape(fig[lang]['alt'])}" loading="lazy"><figcaption>{escape(fig[lang]['caption'])}</figcaption></figure>''' for fig in item.get('figures', []))
         gallery = f'<div class="post-figures">{figures}</div>' if figures else ''
-        source = f'<a class="post-source" href="https://github.com/kyrofx/{item["repo"]}">{c["source"]} {ARROW}</a>' if item.get('repo') else ''
+        source = ''
+        if 'link' in item:
+            source = f'<a class="post-source" href="{escape(item["link"])}">{escape(copy["link_label"])} {ARROW}</a>'
+        elif 'repo' in item:
+            source = f'<a class="post-source" href="https://github.com/kyrofx/{item["repo"]}">{c["source"]} {ARROW}</a>'
         before, after = PROJECTS[i - 1], PROJECTS[(i + 1) % len(PROJECTS)]
         accent = (1, 2, 4, 5, 6)[i % 5]
         out.append(f'''<dialog class="post" id="{item['slug']}" aria-labelledby="{item['slug']}-title" style="--accent: var(--c{accent})">

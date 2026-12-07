@@ -95,7 +95,7 @@ class StaticSiteTests(unittest.TestCase):
                 self.assertNotIn('Always curious', html)
 
     def test_external_links_stay_on_approved_public_destinations(self):
-        approved = {'kyro.cat', 'github.com'}
+        approved = {'kyro.cat', 'github.com', 'www.team254.com', 'www.vtcro.org'}
         for lang in SITE.COPY:
             for page in SITE.PAGES:
                 for tag, attrs in Document(SITE.render(lang, page)).tags:
