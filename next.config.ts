@@ -18,7 +18,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     // Keep the portfolio's document transitions independent of the dashboard's
     // React layout. The existing API and dashboard routes continue through Next.
-    const assets = ["css/site.css", "js/site.js", "js/ascii.js", "img/favicon.svg", "robots.txt", "sitemap.xml"];
+    const assets = ["css/site.css", "js/site.js", "js/ascii.js", "img/:file", "robots.txt", "sitemap.xml"];
     return {
       beforeFiles: [
         { source: "/", destination: "/portfolio/index.html" },

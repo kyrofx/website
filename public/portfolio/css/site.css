@@ -131,6 +131,10 @@ html:not(.has-dialogs) .post:target { display: block; z-index: 30; box-shadow: -
 .post-body section { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 28px; padding: 26px 0; border-bottom: 1px solid var(--line); }
 .post h3 { font-size: 12px; font-weight: 400; color: var(--muted); line-height: 1.75; }
 .post-text { font-size: 15px; line-height: 1.75; max-width: 58ch; }
+.post-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-top: 26px; }
+.post-figures figure { margin: 0; }
+.post-figures img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #eee; image-rendering: pixelated; }
+.post-figures figcaption { margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--muted); }
 .post-source { display: inline-flex; align-items: center; gap: 12px; margin-top: 30px; padding: 12px 16px; border: 1px solid var(--ink); text-decoration: none; font-size: 12px; transition: box-shadow 120ms, transform 120ms; }
 .post-source:hover { box-shadow: 4px 4px 0 var(--accent); transform: translate(-1px, -1px); }
 .post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--ink); font-size: 14px; }

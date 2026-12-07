@@ -26,14 +26,15 @@ In a managed cloud environment with a TLS proxy, Next's existing Google Fonts bu
 
 `next.config.ts` maps `/`, `/projects`, `/about`, `/contact` and their `/ca` equivalents to generated documents in `public/portfolio/`. Navigation, language switches, canonical URLs and the sitemap use these clean routes. Old `.html` and `/index` URLs redirect permanently, preserving query strings and fragments. Other routes, including `/dashboard` and `/api/*`, keep their existing behavior and styles.
 
-- Shared markup and translated content: `scripts/build_site.py`
+- Shared markup and page translations: `scripts/build_site.py`
+- Selected projects, write-ups and figure captions in both languages: `scripts/projects.json`
 - Styles: `public/portfolio/css/site.css`
 - Interactive typography, navigation and filtering: `public/portfolio/js/site.js`
 - ASCII loading and document transitions: `public/portfolio/js/ascii.js`
 
 After changing shared content, run `python3 scripts/build_site.py` and commit the generated HTML and sitemap with it. Python is an editing tool; deployment uses the committed output and does not require Python.
 
-Keep visible content to names, genuine facts, functional labels and links. Do not add eyebrows, taglines or decorative descriptions. Each project opens a write-up sheet (`<dialog class="post">` on the projects page, addressed by fragment, e.g. `/projects#stele`); its text is placeholder copy in `COPY[...]['post']` until real write-ups replace it, and three project slots and the home page's “now” list are placeholders too. Content is curated from the existing public kyro.cat site and the user's supplied facts; see [content sources](docs/content-sources.md). Keep privately shared identities, affiliations, URLs and career details out of this public site and repository. Project rows list only work already public under the kyrofx handle: name, kind, year and, where one exists, its public repository. About combines compact public facts with the supplied location and homelab figures; the onboard memory figure is not labelled as VRAM.
+Keep visible content to names, genuine facts, functional labels and links. Do not add eyebrows, taglines or decorative descriptions. Each project has an English and Catalan write-up with a shared fragment, such as `/projects#fenrir` and `/ca/projects#fenrir`. The home page features the first five entries plus links to current work. Keep the About page brief. See [content sources](docs/content-sources.md) for the public scope.
 
 The initial ASCII entrance lasts about 1.85 seconds; internal transitions use a 180 ms exit and 800 ms arrival. Background tabs defer the entrance until visible, and resizing rebuilds its character grid without cancelling playback. Interaction skips the entrance, and failed enhancement scripts restore the underlying HTML. The footer’s replay button restarts the intro. Per the site owner's instruction, the portfolio's animations play regardless of the system's reduced-motion setting. The site's only colour is one six-step spectrum (`--c1` to `--c6` in `site.css`): the long intro assembles in it, the lens over the name on the home page draws in it, hovers pick from it, and the footer rule closes on it. Generated CSS and script URLs include content hashes so deployments refresh cached assets.
 

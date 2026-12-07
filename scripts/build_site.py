@@ -1,6 +1,7 @@
 """Generate the static English and Catalan pages: python3 scripts/build_site.py."""
 from html import escape
 from hashlib import sha256
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / 'public' / 'portfolio'
@@ -8,19 +9,7 @@ DOMAIN = 'https://kyro.cat'
 EMAIL = 'hello@kyro.dog'
 PAGES = ['index', 'projects', 'about', 'contact']
 
-# Only work that is already public under the kyrofx handle. Name, kind, year and
-# an optional public repository; nothing that names a school, team or employer.
-PROJECTS = [
-    ('aegis', 'auth', '2026', None),
-    ('img-gallery', 'photos', '2026', 'img-gallery'),
-    ('stele', 'forms', '2026', 'stele'),
-    ('nanokvm-remotepoweron', 'hardware', '2025', 'NanoKVM-RemotePowerOn'),
-    ('rusty-guard', 'auth', '2024', 'rusty-guard'),
-    # Empty slots: a name of None renders as a numbered placeholder.
-    (None, 'placeholder', '—', None),
-    (None, 'placeholder', '—', None),
-    (None, 'placeholder', '—', None),
-]
+PROJECTS = json.loads(Path(__file__).with_name('projects.json').read_text(encoding='utf-8'))
 EMBED_TEXT = 'kyro dot cat website'
 
 COPY = {
@@ -29,8 +18,9 @@ COPY = {
         'navigation': 'Navigation', 'languages': 'Language', 'skip': 'Skip to content',
         'all': 'all', 'all_projects': 'all projects', 'results': 'projects', 'result': 'project',
         'location_label': 'location', 'location': 'SF Bay Area & VA',
-        'studying': 'studying', 'studies': 'Electrical & Computer Engineering',
-        'code': 'code', 'systems': 'systems', 'systems_value': 'Servers · networking · embedded',
+        'studying': 'studying', 'studies': 'Engineering, with a focus on electronics and embedded systems',
+        'experience': 'experience', 'experience_value': 'Led electrical integration on competition robots. Built firmware for a motion-sensing prototype.',
+        'code': 'code', 'systems': 'hardware', 'systems_value': 'Power distribution · CAN · sensor bring-up',
         'homelab': 'homelab', 'cores': 'cores', 'threads': 'threads',
         'cuda': 'CUDA cores', 'onboard_memory': 'onboard memory',
         'email': 'email', 'copy': 'copy', 'copied': 'copied', 'copy_label': 'Copy email address',
@@ -38,24 +28,20 @@ COPY = {
         'copy_failure': 'Copy unavailable. Select the email address to copy it.',
         'replay': 'replay intro', 'replay_label': 'Replay the ASCII intro animation',
         'foot_language': 'Català',
-        'kinds': {'auth': 'auth', 'photos': 'photos', 'forms': 'forms', 'hardware': 'hardware', 'placeholder': 'placeholder'},
+        'kinds': {'robotics': 'robotics', 'instrumentation': 'sensors', 'audio': 'audio', 'tooling': 'tooling',
+                  'identity': 'identity', 'electronics': 'electronics', 'embedded': 'embedded', 'forms': 'forms'},
         'close': 'close', 'source': 'source on github', 'previous': 'previous', 'next': 'next',
-        # Every write-up is placeholder text until a real one replaces it.
-        'post': [
-            ('what it is', 'Placeholder. One paragraph on what this is and who it is for.'),
-            ('how it works', 'Placeholder. The moving parts, the stack, and the one decision that shaped the rest.'),
-            ('what broke', 'Placeholder. The bug or bad idea that cost the most time.'),
-            ('what is left', 'Placeholder. What is still missing.'),
-        ],
-        'now': 'now', 'now_rows': [('building', 'placeholder'), ('reading', 'placeholder'), ('playing', 'placeholder')],
+        'intro': 'the project',
+        'now': 'now', 'now_rows': [('designing', 'USB-C light', 'ambient-light'), ('on the bench', 'ESP32 sensors', 'sensor-monitor')],
     },
     'ca': {
         'nav': ['inici', 'projectes', 'sobre mi', 'contacte'],
         'navigation': 'Navegació', 'languages': 'Llengua', 'skip': 'Ves al contingut',
         'all': 'tots', 'all_projects': 'tots els projectes', 'results': 'projectes', 'result': 'projecte',
         'location_label': 'ubicació', 'location': 'Badia de San Francisco i Virgínia',
-        'studying': 'estudis', 'studies': 'Enginyeria elèctrica i informàtica',
-        'code': 'codi', 'systems': 'sistemes', 'systems_value': 'Servidors · xarxes · sistemes encastats',
+        'studying': 'estudis', 'studies': 'Enginyeria, amb especial interès per l’electrònica i els sistemes encastats',
+        'experience': 'experiència', 'experience_value': 'He dirigit la integració elèctrica de robots de competició i he desenvolupat el microprogramari d’un prototip de detecció de moviment.',
+        'code': 'codi', 'systems': 'maquinari', 'systems_value': 'Distribució elèctrica · CAN · posada en marxa de sensors',
         'homelab': 'laboratori domèstic', 'cores': 'nuclis', 'threads': 'fils',
         'cuda': 'nuclis CUDA', 'onboard_memory': 'memòria integrada',
         'email': 'correu', 'copy': 'copia', 'copied': 'copiat', 'copy_label': 'Copia l’adreça de correu',
@@ -63,15 +49,11 @@ COPY = {
         'copy_failure': 'No s’ha pogut copiar. Selecciona l’adreça de correu per copiar-la.',
         'replay': 'repeteix', 'replay_label': 'Repeteix l’animació d’introducció ASCII',
         'foot_language': 'English',
-        'kinds': {'auth': 'autenticació', 'photos': 'fotografia', 'forms': 'formularis', 'hardware': 'maquinari', 'placeholder': 'provisional'},
+        'kinds': {'robotics': 'robòtica', 'instrumentation': 'sensors', 'audio': 'àudio', 'tooling': 'eines',
+                  'identity': 'identitat', 'electronics': 'electrònica', 'embedded': 'sist. encastats', 'forms': 'formularis'},
         'close': 'tanca', 'source': 'codi a github', 'previous': 'anterior', 'next': 'següent',
-        'post': [
-            ('què és', 'Text provisional. Un paràgraf sobre què és això i per a qui és.'),
-            ('com funciona', 'Text provisional. Les peces, les tecnologies i la decisió que va marcar la resta.'),
-            ('què va fallar', 'Text provisional. L’error o la mala idea que va costar més temps.'),
-            ('què falta', 'Text provisional. El que encara queda per fer.'),
-        ],
-        'now': 'ara', 'now_rows': [('construint', 'provisional'), ('llegint', 'provisional'), ('jugant', 'provisional')],
+        'intro': 'el projecte',
+        'now': 'ara', 'now_rows': [('en disseny', 'llum USB-C', 'ambient-light'), ('al banc de proves', 'sensors ESP32', 'sensor-monitor')],
     },
 }
 
@@ -92,42 +74,37 @@ def url(lang, page):
     return DOMAIN + route(lang, page)
 
 
-def projects_for(c):
-    """Resolve placeholder names and slugs for one language."""
-    items = []
-    for number, (name, kind, year, repo) in enumerate(PROJECTS, 1):
-        items.append({
-            'name': name or f"{c['result']} {number:02d}", 'slug': name or f'project-{number:02d}',
-            'kind': c['kinds'][kind], 'year': year, 'repo': repo, 'accent': (number - 1) % 5 + 1,
-        })
-    return items
-
-
-def project_list(projects, c, base=''):
+def project_list(projects, lang, base=''):
     rows = []
     for item in projects:
         rows.append(f'''<li class="project">
-          <a class="project-entry" href="{base}#{item['slug']}"><span class="project-name" data-scramble>{item['name']}</span><span class="project-category">{item['kind']}</span><span class="project-year">{item['year']}</span>{PLUS}</a>
+          <a class="project-entry" href="{base}#{item['slug']}"><span class="project-name" data-scramble>{escape(item[lang]['name'])}</span><span class="project-category">{COPY[lang]['kinds'][item['kind']]}</span><span class="project-year">{item['year']}</span>{PLUS}</a>
         </li>''')
     return '<ul class="project-list">\n' + '\n'.join(rows) + '\n</ul>'
 
 
-def posts(c):
+def posts(lang):
     """One write-up per project. Opens as a dialog; without JavaScript, by :target."""
-    items = projects_for(c)
+    c = COPY[lang]
     out = []
-    for i, item in enumerate(items):
-        sections = ''.join(f'<section><h3>{title}</h3><p class="post-text">{text}</p></section>' for title, text in c['post'])
-        source = f'<a class="post-source" href="https://github.com/kyrofx/{item["repo"]}">{c["source"]} {ARROW}</a>' if item['repo'] else ''
-        before, after = items[i - 1], items[(i + 1) % len(items)]
-        out.append(f'''<dialog class="post" id="{item['slug']}" aria-labelledby="{item['slug']}-title" style="--accent: var(--c{item['accent'] if item['accent'] < 3 else item['accent'] + 1})">
+    for i, item in enumerate(PROJECTS):
+        copy = item[lang]
+        sections = ''.join(f'<section><h3>{escape(title)}</h3><p class="post-text">{escape(text)}</p></section>'
+                           for title, text in [(c['intro'], copy['intro']), (copy['heading'], copy['detail'])])
+        figures = ''.join(f'''<figure><img src="/img/{fig['file']}" width="{fig['width']}" height="{fig['height']}"
+            alt="{escape(fig[lang]['alt'])}" loading="lazy"><figcaption>{escape(fig[lang]['caption'])}</figcaption></figure>''' for fig in item.get('figures', []))
+        gallery = f'<div class="post-figures">{figures}</div>' if figures else ''
+        source = f'<a class="post-source" href="https://github.com/kyrofx/{item["repo"]}">{c["source"]} {ARROW}</a>' if item.get('repo') else ''
+        before, after = PROJECTS[i - 1], PROJECTS[(i + 1) % len(PROJECTS)]
+        accent = (1, 2, 4, 5, 6)[i % 5]
+        out.append(f'''<dialog class="post" id="{item['slug']}" aria-labelledby="{item['slug']}-title" style="--accent: var(--c{accent})">
     <article>
       <header class="post-head">
-        <div class="post-bar"><span class="post-meta">{item['kind']} / {item['year']}</span><a class="post-close" href="#main" data-post-close>{c['close']}</a></div>
-        <h2 id="{item['slug']}-title">{item['name']}</h2>
+        <div class="post-bar"><span class="post-meta">{c['kinds'][item['kind']]} / {item['year']}</span><a class="post-close" href="#main" data-post-close>{c['close']}</a></div>
+        <h2 id="{item['slug']}-title">{escape(copy['name'])}</h2>
       </header>
-      <div class="post-body">{sections}{source}</div>
-      <nav class="post-nav" aria-label="{c['nav'][1]}"><a href="#{before['slug']}"><span>{c['previous']}</span>{before['name']}</a><a href="#{after['slug']}"><span>{c['next']}</span>{after['name']}</a></nav>
+      <div class="post-body">{sections}{gallery}{source}</div>
+      <nav class="post-nav" aria-label="{c['nav'][1]}"><a href="#{before['slug']}"><span>{c['previous']}</span>{escape(before[lang]['name'])}</a><a href="#{after['slug']}"><span>{c['next']}</span>{escape(after[lang]['name'])}</a></nav>
     </article>
   </dialog>''')
     return '\n  '.join(out)
@@ -157,14 +134,14 @@ def contacts(c, full=False):
 
 def content(lang, page):
     c = COPY[lang]
-    items = projects_for(c)
     if page == 'index':
         letters = ''.join(f'<span class="letter" data-letter="{char}" style="--i:{i}" aria-hidden="true"><span class="letter-glyph">{char}</span></span>' for i, char in enumerate('kyro'))
-        now = ''.join(f'<div><dt>{label}</dt><dd>{value}</dd></div>' for label, value in c['now_rows'])
+        now = ''.join(f'<div><dt>{label}</dt><dd><a href="{route(lang, "projects")}#{slug}">{value}</a></dd></div>'
+                      for label, value, slug in c['now_rows'])
         return f'''<div class="nameplate"><h1 class="name" aria-label="Kyro">{letters}</h1></div>
         <div class="home-content">
           <section class="home-projects" aria-labelledby="projects-title">
-            <h2 id="projects-title">{c['nav'][1]}</h2>{project_list(items[:5], c, route(lang, 'projects'))}
+            <h2 id="projects-title">{c['nav'][1]}</h2>{project_list(PROJECTS[:5], lang, route(lang, 'projects'))}
             <a class="plain-link all-projects" href="{route(lang, 'projects')}">{c['all_projects']} <span aria-hidden="true">→</span></a>
           </section>
           <div class="home-side">
@@ -178,12 +155,13 @@ def content(lang, page):
         </section>'''
     heading = f'<header class="page-heading"><h1>{c["nav"][PAGES.index(page)]}</h1></header>'
     if page == 'projects':
-        return heading + f'<div class="project-index">{project_list(items, c)}</div>'
+        return heading + f'<div class="project-index">{project_list(PROJECTS, lang)}</div>'
     if page == 'about':
         return heading + f'''<dl class="about-facts">
             <div><dt>{c['location_label']}</dt><dd>{escape(c['location'])}</dd></div>
             <div><dt>{c['studying']}</dt><dd>{escape(c['studies'])}</dd></div>
-            <div><dt>{c['code']}</dt><dd>Rust · TypeScript · Python</dd></div>
+            <div><dt>{c['experience']}</dt><dd>{escape(c['experience_value'])}</dd></div>
+            <div><dt>{c['code']}</dt><dd>C/C++ · Python · TypeScript · Rust</dd></div>
             <div><dt>{c['systems']}</dt><dd>{escape(c['systems_value'])}</dd></div>
           </dl>
           <section class="homelab" aria-labelledby="homelab-title">
@@ -208,7 +186,7 @@ def render(lang, page):
         href = route(code, page)
         language_links.append(f'<a href="{href}" lang="{code}" hreflang="{code}" aria-label="{name}"{current}>{label}</a>')
     home_current = ' aria-current="page"' if page == 'index' else ''
-    dialogs = '\n  ' + posts(c) if page == 'projects' else ''
+    dialogs = '\n  ' + posts(lang) if page == 'projects' else ''
     html = f'''<!doctype html>
 <html lang="{lang}">
 <head>

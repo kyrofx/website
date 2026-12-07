@@ -1,0 +1,130 @@
+[
+  {
+    "slug": "fenrir", "kind": "robotics", "year": "2026",
+    "en": {
+      "name": "Fenrir",
+      "intro": "I built a 2D simulator to study how a robot could learn its way around a room. A planner knows the floor plan and finds a route. At each step it saves what the robot could see and which driving command it chose.",
+      "heading": "learning to stop",
+      "detail": "With help from coding agents, I built a PyTorch model to imitate those commands. On a held-out set of 415 simulated observations, it missed every braking example. Scoring braking separately exposed a failure the overall accuracy hid."
+    },
+    "ca": {
+      "name": "Fenrir",
+      "intro": "Vaig crear un simulador 2D per estudiar com un robot podria aprendre a orientar-se en una habitació. Un planificador coneix el plànol i hi traça una ruta. A cada pas desa què podia veure el robot i quina ordre de conducció ha triat.",
+      "heading": "aprendre a frenar",
+      "detail": "Amb l’ajuda d’agents de programació, vaig crear un model amb PyTorch per imitar aquestes ordres. En una prova amb 415 observacions simulades reservades per a l’avaluació, va fallar en tots els casos en què calia frenar. Avaluar la frenada per separat va revelar un error que l’encert global amagava."
+    },
+    "figures": [
+      {"file": "fenrir-route.png", "width": 256, "height": 256,
+       "en": {"caption": "Planner’s route · 24 steps", "alt": "A blue route runs from the lower-right corner, through a doorway and up to the fridge at the top left."},
+       "ca": {"caption": "Ruta del planificador · 24 passos", "alt": "Una línia blava va de l’angle inferior dret fins a la nevera, a dalt a l’esquerra, passant per una porta."}},
+      {"file": "fenrir-view.png", "width": 320, "height": 240,
+       "en": {"caption": "Robot’s view · step 16", "alt": "The robot is marked by a red triangle. Only the walls, door and markers within its field of view appear."},
+       "ca": {"caption": "Vista des del robot · pas 16", "alt": "Un triangle vermell indica la posició del robot. Només hi apareixen els murs, la porta i els marcadors dins el seu camp de visió."}}
+    ]
+  },
+  {
+    "slug": "sensor-monitor", "kind": "instrumentation", "year": "2026",
+    "en": {
+      "name": "ESP32 sensor monitor",
+      "intro": "I wired a CO₂ sensor, a six-axis motion sensor and a light sensor for plants to one ESP32-S3. A local dashboard plots their readings over USB and exports the last five minutes as a CSV.",
+      "heading": "zero or offline?",
+      "detail": "A light reading of zero is valid in the dark. The firmware checks each Modbus reply and the dashboard blanks stale readings. During bring-up I could tell the difference between a dark sensor and a broken connection, then watch the value rise under a flashlight."
+    },
+    "ca": {
+      "name": "Monitor de sensors ESP32",
+      "intro": "Vaig connectar un sensor de CO₂, un sensor de moviment de sis eixos i un sensor de llum per a plantes a un ESP32-S3. Un tauler local rep les lectures per USB, en dibuixa les gràfiques i permet exportar els últims cinc minuts en format CSV.",
+      "heading": "zero o desconnectat?",
+      "detail": "A les fosques, una lectura de zero és vàlida. El microprogramari comprova cada resposta Modbus i el tauler deixa el camp en blanc quan la lectura caduca. Així vaig poder distingir la foscor d’una fallada de connexió i veure com pujava el valor quan hi apuntava amb una llanterna."
+    }
+  },
+  {
+    "slug": "mrow", "kind": "audio", "year": "2026", "repo": "mrow-vthax14",
+    "en": {
+      "name": "MROW",
+      "intro": "MROW is a team-built DJ console for Raspberry Pi, based on Mixxx. Three physical buttons let the DJ rate the crowd’s response to a track. Those ratings feed the next-song suggestions alongside tempo, musical key and recent plays.",
+      "heading": "at the decks",
+      "detail": "The DJ can browse suggestions with a rotary encoder and load a track onto the idle deck. The console can rank the local library offline, and the DJ decides when the next track starts."
+    },
+    "ca": {
+      "name": "MROW",
+      "intro": "MROW és una consola de DJ per a Raspberry Pi que vam desenvolupar en equip a partir de Mixxx. Amb tres botons físics, el DJ indica com ha reaccionat el públic a una peça. El sistema combina aquesta valoració amb el tempo, la tonalitat i les peces recents per suggerir la següent.",
+      "heading": "a la cabina",
+      "detail": "El DJ pot recórrer els suggeriments amb un comandament giratori i carregar una peça al reproductor lliure. La consola pot ordenar les peces de la biblioteca local sense connexió i el DJ decideix quan comença a sonar la següent."
+    }
+  },
+  {
+    "slug": "parts-tracker", "kind": "tooling", "year": "2025",
+    "en": {
+      "name": "Assembly parts tracker",
+      "intro": "I built a tool to track more than 400 parts for a racing team. The main view follows the structure of the car, so you can open an assembly and find the parts and smaller assemblies that go into it.",
+      "heading": "part numbers",
+      "detail": "The Flask backend assigns part numbers and records each part’s parent assembly. The React interface uses those relationships to draw the parts tree, and an Airtable integration syncs the records."
+    },
+    "ca": {
+      "name": "Catàleg de peces",
+      "intro": "Vaig crear una eina perquè un equip de competició pogués fer el seguiment de més de 400 peces. La vista principal reprodueix l’estructura del vehicle i permet obrir un conjunt per trobar-hi les peces i els subconjunts que en formen part.",
+      "heading": "referències de les peces",
+      "detail": "El servidor Flask assigna una referència a cada peça i registra a quin conjunt pertany. La interfície en React dibuixa l’arbre de peces a partir d’aquestes relacions i una integració amb Airtable en sincronitza els registres."
+    }
+  },
+  {
+    "slug": "aegis", "kind": "identity", "year": "2026",
+    "en": {
+      "name": "Aegis",
+      "intro": "Aegis gives my self-hosted apps a shared sign-in. An app such as Stele can ask Aegis who signed in and use that identity to manage its own content.",
+      "heading": "account controls",
+      "detail": "The TypeScript server uses OpenID Connect. A React dashboard lets users review active sessions and revoke a sign-in. Administrators use it to register apps and manage invitations."
+    },
+    "ca": {
+      "name": "Aegis",
+      "intro": "Amb Aegis, les aplicacions que allotjo comparteixen un inici de sessió. Una aplicació com Stele pot consultar a Aegis qui ha iniciat sessió i fer servir aquesta identitat per gestionar el seu contingut.",
+      "heading": "gestió dels comptes",
+      "detail": "El servidor, escrit en TypeScript, fa servir OpenID Connect. Des d’un tauler en React, els usuaris poden consultar les sessions obertes i revocar-les. Els administradors hi poden registrar aplicacions i gestionar invitacions."
+    }
+  },
+  {
+    "slug": "ambient-light", "kind": "electronics", "year": "2026",
+    "en": {
+      "name": "Ambient Light",
+      "intro": "I’m designing a USB-C light around an ESP32-C3. Separate RGB and tunable-white LED channels will let me pick a colour or dial the white light from warm to cool over the network.",
+      "heading": "on the schematic",
+      "detail": "I’m drawing the power input, microcontroller and LED drivers on separate schematic sheets. The ESP32 sets the duty cycle for each channel and MOSFETs switch the current through the LEDs."
+    },
+    "ca": {
+      "name": "Ambient Light",
+      "intro": "Estic dissenyant un llum amb alimentació USB-C i un ESP32-C3. L’objectiu és ajustar per xarxa tant el color com la temperatura del blanc, amb canals LED separats per als colors RGB i el blanc regulable.",
+      "heading": "disseny de l’esquema",
+      "detail": "Estic dibuixant l’entrada d’alimentació, el microcontrolador i els circuits de control dels LED en fulls d’esquema separats. L’ESP32 fixa el cicle de treball de cada canal i els MOSFET commuten el corrent dels LED."
+    }
+  },
+  {
+    "slug": "race-controller", "kind": "embedded", "year": "2026", "repo": "esp32-horse-racing-game",
+    "en": {
+      "name": "Arcade race controller",
+      "intro": "Two players race by pressing whichever button lights up in their lane. I wrote firmware for two ESP32 boards. One reads the buttons and runs the game, and the other takes motor commands over a serial link.",
+      "heading": "at the workbench",
+      "detail": "A setup menu pairs each physical button with its lamp. The two boards exchange a heartbeat, and the onboard displays show input and link status so I can check the wiring without connecting a laptop."
+    },
+    "ca": {
+      "name": "Control de curses recreatives",
+      "intro": "Dos jugadors fan una cursa prement el botó que s’encén al seu carril. Vaig escriure el microprogramari de dues plaques ESP32. Una llegeix els botons i controla el joc, i l’altra rep les ordres dels motors per un enllaç sèrie.",
+      "heading": "al banc de proves",
+      "detail": "Un menú permet associar cada botó físic amb el seu llum. Les plaques intercanvien senyals periòdics i les pantalles mostren l’estat de les entrades i de la connexió. Així puc comprovar el cablejat sense connectar-hi un portàtil."
+    }
+  },
+  {
+    "slug": "stele", "kind": "forms", "year": "2026", "repo": "stele",
+    "en": {
+      "name": "Stele",
+      "intro": "I built Stele for forms where the next question depends on the last answer. Authors can lay out pages visually or import a JSON definition. Respondents follow a public link and can return to a saved draft.",
+      "heading": "from form to spreadsheet",
+      "detail": "A Go backend validates answers against the form definition and stores responses in PostgreSQL. Authors can export the results as CSV or Excel files."
+    },
+    "ca": {
+      "name": "Stele",
+      "intro": "Vaig crear Stele per fer formularis en què la pregunta següent depèn de la resposta anterior. Qui crea el formulari pot dissenyar les pàgines amb un editor visual o importar-ne la definició en JSON. Qui el respon hi accedeix amb un enllaç públic i pot reprendre un esborrany desat.",
+      "heading": "del formulari al full de càlcul",
+      "detail": "Un servidor escrit en Go valida les respostes segons la definició del formulari i les desa a PostgreSQL. Els autors poden exportar els resultats en format CSV o Excel."
+    }
+  }
+]
