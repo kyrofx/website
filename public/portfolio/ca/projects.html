@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>projectes / kyro</title>
+  <meta name="description" content="kyro dot cat website">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    // Fail open if the enhancement cannot load; the static page remains usable.
+    window.asciiBoot = { requested: true, interacted: false };
+    for (const type of ['pointerdown', 'keydown', 'wheel']) {
+      document.addEventListener(type, () => { window.asciiBoot.interacted = true; }, { once: true, capture: true, passive: true });
+    }
+    if (window.asciiBoot.requested) {
+      document.documentElement.classList.add('ascii-pending', 'ascii-used');
+      window.asciiSafetyTimer = setTimeout(() => {
+        document.documentElement.classList.remove('ascii-pending', 'ascii-active');
+        document.querySelector('.ascii-screen')?.remove();
+        window.dispatchEvent(new Event('ascii:abort'));
+        window.dispatchEvent(new Event('ascii:ready'));
+      }, 3500);
+    }
+  </script>
+  <link rel="canonical" href="https://kyro.cat/ca/projects">
+  <link rel="alternate" hreflang="en" href="https://kyro.cat/projects">
+  <link rel="alternate" hreflang="ca" href="https://kyro.cat/ca/projects">
+  <link rel="alternate" hreflang="x-default" href="https://kyro.cat/projects">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="kyro dot cat website">
+  <meta property="og:description" content="kyro dot cat website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="kyro dot cat website">
+  <meta name="twitter:description" content="kyro dot cat website">
+  <meta property="og:url" content="https://kyro.cat/ca/projects">
+  <meta property="og:locale" content="ca_ES">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css?v=767f175bbd">
+  <script src="/js/site.js?v=3bfd27e7d9" defer></script>
+  <script src="/js/ascii.js?v=f66840f3d9" defer></script>
+</head>
+<body class="page-projects">
+  <a class="skip-link" href="#main">Ves al contingut</a>
+  <div class="site">
+    <header class="site-header">
+      <a class="site-address" href="/ca" aria-label="kyro.cat — inici">kyro.cat</a>
+      <nav class="navigation" aria-label="Navegació"><a href="/ca/projects" aria-current="page">projectes</a><a href="/ca/about">sobre mi</a><a href="/ca/contact">contacte</a></nav>
+      <nav class="language-switch" aria-label="Llengua"><a href="/projects" lang="en" hreflang="en" aria-label="English">EN</a> <span aria-hidden="true">/</span> <a href="/ca/projects" lang="ca" hreflang="ca" aria-label="Català" aria-current="true">CA</a></nav>
+    </header>
+    <main id="main" tabindex="-1"><header class="page-heading"><h1>projectes</h1></header><div class="project-index"><ul class="project-list">
+<li class="project">
+          <a class="project-entry" href="#team-254"><span class="project-name" data-scramble>Team 254</span><span class="project-category">FIRST Robotics</span><span class="project-year">2026</span><svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </li>
+<li class="project">
+          <a class="project-entry" href="#vt-cro-canopy"><span class="project-name" data-scramble>VT CRO · Canopy</span><span class="project-category">electrònica</span><span class="project-year">2026</span><svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </li>
+<li class="project">
+          <a class="project-entry" href="#mrow"><span class="project-name" data-scramble>MROW</span><span class="project-category">àudio</span><span class="project-year">2026</span><svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </li>
+<li class="project">
+          <a class="project-entry" href="#fenrir"><span class="project-name" data-scramble>Fenrir</span><span class="project-category">robòtica</span><span class="project-year">2026</span><svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </li>
+<li class="project">
+          <a class="project-entry" href="#aegis"><span class="project-name" data-scramble>Aegis</span><span class="project-category">identitat</span><span class="project-year">2026</span><svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </li>
+<li class="project">
+          <a class="project-entry" href="#ambient-light"><span class="project-name" data-scramble>Ambient Light</span><span class="project-category">electrònica</span><span class="project-year">2026</span><svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </li>
+</ul></div></main>
+    <footer class="site-footer"><span class="footer-signature">© kyro</span><button class="replay-intro" type="button" data-ascii-replay aria-label="Repeteix l’animació d’introducció ASCII" hidden>repeteix</button><a href="/projects" lang="en" hreflang="en">English</a></footer>
+  </div>
+  <dialog class="post" id="team-254" aria-labelledby="team-254-title" style="--accent: var(--c1)">
+    <article>
+      <header class="post-head">
+        <div class="post-bar"><span class="post-meta">FIRST Robotics / 2026</span><a class="post-close" href="#main" data-post-close>tanca</a></div>
+        <h2 id="team-254-title">Team 254</h2>
+      </header>
+      <div class="post-body"><section><h3>el projecte</h3><p class="post-text">Vaig dirigir la integració elèctrica dels robots de competició del Team 254. Després en vaig assumir la direcció tècnica i, més tard, la presidència. En la meva última temporada, el nostre robot Overload va guanyar la divisió Curie amb la seva aliança i va arribar a les eliminatòries d’Einstein del FIRST Championship.</p></section><section><h3>dins del robot</h3><p class="post-text">Els nostres robots alimentaven més de 20 motors sense escombretes amb un sistema de 12 V i feien servir diversos busos CAN per controlar-los. Vaig treballar amb l’equip de programari per alimentar i integrar l’ordinador de visió NVIDIA Jetson i vaig diagnosticar avaries elèctriques i de comunicació durant les proves.</p></section><a class="post-source" href="https://www.team254.com/frc/2026/">descobreix Overload <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+      <nav class="post-nav" aria-label="projectes"><a href="#ambient-light"><span>anterior</span>Ambient Light</a><a href="#vt-cro-canopy"><span>següent</span>VT CRO · Canopy</a></nav>
+    </article>
+  </dialog>
+  <dialog class="post" id="vt-cro-canopy" aria-labelledby="vt-cro-canopy-title" style="--accent: var(--c2)">
+    <article>
+      <header class="post-head">
+        <div class="post-bar"><span class="post-meta">electrònica / 2026</span><a class="post-close" href="#main" data-post-close>tanca</a></div>
+        <h2 id="vt-cro-canopy-title">VT CRO · Canopy</h2>
+      </header>
+      <div class="post-body"><section><h3>el projecte</h3><p class="post-text">A la Competitive Robotics Organization de Virginia Tech desenvolupem Canopy, un robot que es desplaça suspès per cables sobre les plantes d’un hivernacle. M’encarrego del disseny de la placa de distribució d’alimentació i control que connecta el Jetson Orin Nano Super amb la resta del xassís.</p></section><section><h3>alimentació i control</h3><p class="post-text">La placa gestiona l’alimentació, la comunicació per CAN i la refrigeració. Coordino les connexions d’alimentació i de senyal amb els equips dels altres subsistemes i escric programari de prova per comprovar cada sensor del xassís durant la posada en marxa.</p></section><a class="post-source" href="https://www.vtcro.org/teams/canopy">descobreix Canopy <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+      <nav class="post-nav" aria-label="projectes"><a href="#team-254"><span>anterior</span>Team 254</a><a href="#mrow"><span>següent</span>MROW</a></nav>
+    </article>
+  </dialog>
+  <dialog class="post" id="mrow" aria-labelledby="mrow-title" style="--accent: var(--c4)">
+    <article>
+      <header class="post-head">
+        <div class="post-bar"><span class="post-meta">àudio / 2026</span><a class="post-close" href="#main" data-post-close>tanca</a></div>
+        <h2 id="mrow-title">MROW</h2>
+      </header>
+      <div class="post-body"><section><h3>el projecte</h3><p class="post-text">MROW és una consola de DJ per a Raspberry Pi que vam desenvolupar en equip a partir de Mixxx. Amb tres botons físics, el DJ indica com ha reaccionat el públic a una peça. El sistema combina aquesta valoració amb el tempo, la tonalitat i les peces recents per suggerir la següent.</p></section><section><h3>a la cabina</h3><p class="post-text">El DJ pot recórrer els suggeriments amb un comandament giratori i carregar una peça al reproductor lliure. La consola pot ordenar les peces de la biblioteca local sense connexió i el DJ decideix quan comença a sonar la següent.</p></section><a class="post-source" href="https://github.com/kyrofx/mrow-vthax14">codi a github <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+      <nav class="post-nav" aria-label="projectes"><a href="#vt-cro-canopy"><span>anterior</span>VT CRO · Canopy</a><a href="#fenrir"><span>següent</span>Fenrir</a></nav>
+    </article>
+  </dialog>
+  <dialog class="post" id="fenrir" aria-labelledby="fenrir-title" style="--accent: var(--c5)">
+    <article>
+      <header class="post-head">
+        <div class="post-bar"><span class="post-meta">robòtica / 2026</span><a class="post-close" href="#main" data-post-close>tanca</a></div>
+        <h2 id="fenrir-title">Fenrir</h2>
+      </header>
+      <div class="post-body"><section><h3>el projecte</h3><p class="post-text">Vaig crear un simulador 2D per estudiar com un robot podria aprendre a orientar-se en una habitació. Un planificador coneix el plànol i hi traça una ruta. A cada pas desa què podia veure el robot i quina ordre de conducció ha triat.</p></section><section><h3>de la ruta a les dades d’entrenament</h3><p class="post-text">Amb l’ajuda d’agents de programació, vaig crear un model amb PyTorch per imitar aquestes ordres. Les dues imatges corresponen a una mateixa demostració del planificador. Va seguir la ruta més curta fins a la nevera i va recórrer 23 caselles sense cap col·lisió. El model s’entrena amb les vistes locals del robot i les ordres enregistrades.</p></section><div class="post-figures"><figure><img src="/img/fenrir-route.png" width="256" height="256"
+            alt="Una línia blava va de l’angle inferior dret fins a la nevera, a dalt a l’esquerra, passant per una porta." loading="lazy"><figcaption>Ruta del planificador · 24 passos</figcaption></figure><figure><img src="/img/fenrir-view.png" width="320" height="240"
+            alt="Un triangle vermell indica la posició del robot. Només hi apareixen els murs, la porta i els marcadors dins el seu camp de visió." loading="lazy"><figcaption>Vista des del robot · pas 16</figcaption></figure></div></div>
+      <nav class="post-nav" aria-label="projectes"><a href="#mrow"><span>anterior</span>MROW</a><a href="#aegis"><span>següent</span>Aegis</a></nav>
+    </article>
+  </dialog>
+  <dialog class="post" id="aegis" aria-labelledby="aegis-title" style="--accent: var(--c6)">
+    <article>
+      <header class="post-head">
+        <div class="post-bar"><span class="post-meta">identitat / 2026</span><a class="post-close" href="#main" data-post-close>tanca</a></div>
+        <h2 id="aegis-title">Aegis</h2>
+      </header>
+      <div class="post-body"><section><h3>el projecte</h3><p class="post-text">Amb Aegis, les aplicacions que allotjo comparteixen un inici de sessió. Puc iniciar sessió una vegada i passar d’una aplicació a una altra, cadascuna amb els seus permisos.</p></section><section><h3>gestió dels comptes</h3><p class="post-text">El servidor, escrit en TypeScript, fa servir OpenID Connect. Des d’un tauler en React, els usuaris poden consultar les sessions obertes i revocar-les. Els administradors hi poden registrar aplicacions i gestionar invitacions.</p></section></div>
+      <nav class="post-nav" aria-label="projectes"><a href="#fenrir"><span>anterior</span>Fenrir</a><a href="#ambient-light"><span>següent</span>Ambient Light</a></nav>
+    </article>
+  </dialog>
+  <dialog class="post" id="ambient-light" aria-labelledby="ambient-light-title" style="--accent: var(--c1)">
+    <article>
+      <header class="post-head">
+        <div class="post-bar"><span class="post-meta">electrònica / 2026</span><a class="post-close" href="#main" data-post-close>tanca</a></div>
+        <h2 id="ambient-light-title">Ambient Light</h2>
+      </header>
+      <div class="post-body"><section><h3>el projecte</h3><p class="post-text">Estic dissenyant un llum amb alimentació USB-C i un ESP32-C3. L’objectiu és ajustar per xarxa tant el color com la temperatura del blanc, amb canals LED separats per als colors RGB i el blanc regulable.</p></section><section><h3>disseny de l’esquema</h3><p class="post-text">Estic dibuixant l’entrada d’alimentació, el microcontrolador i els circuits de control dels LED en fulls d’esquema separats. L’ESP32 fixa el cicle de treball de cada canal i els MOSFET commuten el corrent dels LED.</p></section></div>
+      <nav class="post-nav" aria-label="projectes"><a href="#aegis"><span>anterior</span>Aegis</a><a href="#team-254"><span>següent</span>Team 254</a></nav>
+    </article>
+  </dialog>
+</body>
+</html>

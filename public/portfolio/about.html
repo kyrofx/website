@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>about / kyro</title>
+  <meta name="description" content="kyro dot cat website">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    // Fail open if the enhancement cannot load; the static page remains usable.
+    window.asciiBoot = { requested: true, interacted: false };
+    for (const type of ['pointerdown', 'keydown', 'wheel']) {
+      document.addEventListener(type, () => { window.asciiBoot.interacted = true; }, { once: true, capture: true, passive: true });
+    }
+    if (window.asciiBoot.requested) {
+      document.documentElement.classList.add('ascii-pending', 'ascii-used');
+      window.asciiSafetyTimer = setTimeout(() => {
+        document.documentElement.classList.remove('ascii-pending', 'ascii-active');
+        document.querySelector('.ascii-screen')?.remove();
+        window.dispatchEvent(new Event('ascii:abort'));
+        window.dispatchEvent(new Event('ascii:ready'));
+      }, 3500);
+    }
+  </script>
+  <link rel="canonical" href="https://kyro.cat/about">
+  <link rel="alternate" hreflang="en" href="https://kyro.cat/about">
+  <link rel="alternate" hreflang="ca" href="https://kyro.cat/ca/about">
+  <link rel="alternate" hreflang="x-default" href="https://kyro.cat/about">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="kyro dot cat website">
+  <meta property="og:description" content="kyro dot cat website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="kyro dot cat website">
+  <meta name="twitter:description" content="kyro dot cat website">
+  <meta property="og:url" content="https://kyro.cat/about">
+  <meta property="og:locale" content="en_US">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css?v=767f175bbd">
+  <script src="/js/site.js?v=3bfd27e7d9" defer></script>
+  <script src="/js/ascii.js?v=f66840f3d9" defer></script>
+</head>
+<body class="page-about">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <a class="site-address" href="/" aria-label="kyro.cat — home">kyro.cat</a>
+      <nav class="navigation" aria-label="Navigation"><a href="/projects">projects</a><a href="/about" aria-current="page">about</a><a href="/contact">contact</a></nav>
+      <nav class="language-switch" aria-label="Language"><a href="/about" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a> <span aria-hidden="true">/</span> <a href="/ca/about" lang="ca" hreflang="ca" aria-label="Català">CA</a></nav>
+    </header>
+    <main id="main" tabindex="-1"><header class="page-heading"><h1>about</h1></header><dl class="about-facts">
+            <div><dt>location</dt><dd>SF Bay Area &amp; VA</dd></div>
+            <div><dt>studying</dt><dd>Engineering, with a focus on electronics and embedded systems</dd></div>
+            <div><dt>experience</dt><dd>Former Team 254 president. Now developing power and control electronics for Canopy at VT CRO.</dd></div>
+            <div><dt>code</dt><dd>C/C++ · Python · TypeScript · Rust</dd></div>
+            <div><dt>hardware</dt><dd>Power distribution · CAN · sensor bring-up</dd></div>
+          </dl>
+          <section class="homelab" aria-labelledby="homelab-title">
+            <h2 id="homelab-title">homelab</h2>
+            <dl class="lab-stats">
+              <div><dt>RAM</dt><dd><span class="figure" data-figure>168</span> <span class="metric-unit">GB</span></dd></div>
+              <div><dt>CPU</dt><dd class="cpu-stats"><span><span class="figure" data-figure>26</span> <span class="metric-unit">cores</span></span><span><span class="figure" data-figure>34</span> <span class="metric-unit">threads</span></span></dd></div>
+              <div><dt>CUDA cores</dt><dd><span class="figure" data-figure>20,736</span></dd></div>
+              <div><dt>onboard memory</dt><dd><span class="figure" data-figure>176</span> <span class="metric-unit">GB</span></dd></div>
+            </dl>
+          </section></main>
+    <footer class="site-footer"><span class="footer-signature">© kyro</span><button class="replay-intro" type="button" data-ascii-replay aria-label="Replay the ASCII intro animation" hidden>replay intro</button><a href="/ca/about" lang="ca" hreflang="ca">Català</a></footer>
+  </div>
+</body>
+</html>

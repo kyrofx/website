@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# kyro.cat
 
-## Getting Started
+Next.js application with a bilingual static portfolio, the existing dashboard, and authentication API routes.
 
-First, run the development server:
+The `preview` branch is intended for **preview-net.kyro.cat**. Production `main` is separate.
 
-```bash
+## Run
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Production build and startup:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+npm run build
+npm start -- --port 3007
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The existing Dockerfile builds the standalone Next.js server and includes the public portfolio assets. There are no new runtime dependencies.
 
-## Learn More
+In a managed cloud environment with a TLS proxy, Next's existing Google Fonts build requests may require `NEXT_TURBOPACK_EXPERIMENTAL_USE_SYSTEM_TLS_CERTS=1 npm run build` to use the system trust store. Keep certificate verification enabled.
 
-To learn more about Next.js, take a look at the following resources:
+## Portfolio
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`next.config.ts` maps `/`, `/projects`, `/about`, `/contact` and their `/ca` equivalents to generated documents in `public/portfolio/`. Navigation, language switches, canonical URLs and the sitemap use these clean routes. Old `.html` and `/index` URLs redirect permanently, preserving query strings and fragments. Other routes, including `/dashboard` and `/api/*`, keep their existing behavior and styles.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Shared markup and page translations: `scripts/build_site.py`
+- Selected projects, write-ups and figure captions in both languages: `scripts/projects.json`
+- Styles: `public/portfolio/css/site.css`
+- Interactive typography, navigation and filtering: `public/portfolio/js/site.js`
+- ASCII loading and document transitions: `public/portfolio/js/ascii.js`
 
-## Deploy on Vercel
+After changing shared content, run `python3 scripts/build_site.py` and commit the generated HTML and sitemap with it. Python is an editing tool; deployment uses the committed output and does not require Python.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Keep visible content to names, genuine facts, functional labels and links. Do not add eyebrows, taglines or decorative descriptions. Each project has an English and Catalan write-up with a shared fragment, such as `/projects#fenrir` and `/ca/projects#fenrir`. The home page features the first five entries plus links to current work. Keep the About page brief. See [content sources](docs/content-sources.md) for the public scope.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The initial ASCII entrance lasts about 1.85 seconds; internal transitions use a 180 ms exit and 800 ms arrival. Background tabs defer the entrance until visible, and resizing rebuilds its character grid without cancelling playback. Interaction skips the entrance, and failed enhancement scripts restore the underlying HTML. The footer’s replay button restarts the intro. Per the site owner's instruction, the portfolio's animations play regardless of the system's reduced-motion setting. The site's only colour is one six-step spectrum (`--c1` to `--c6` in `site.css`): the long intro assembles in it, the lens over the name on the home page draws in it, hovers pick from it, and the footer rule closes on it. Generated CSS and script URLs include content hashes so deployments refresh cached assets.
+
+## Check
+
+```sh
+python3 tests/test_server.py 4173   # serve the generated pages at their public routes
+python3 -m unittest discover -s tests
+node --check public/portfolio/js/site.js
+node --check public/portfolio/js/ascii.js
+npm run build
+```
+
+With Python Playwright, Chromium at `/usr/bin/chromium`, and the application running:
+
+```sh
+PORTFOLIO_BASE_URL=http://127.0.0.1:3007 python3 tests/browser_smoke.py
+PORTFOLIO_BASE_URL=http://127.0.0.1:3007 python3 tests/ascii_smoke.py
+PORTFOLIO_BROWSER=webkit python3 tests/ascii_smoke.py
+```
+
+Without `PORTFOLIO_BASE_URL`, those scripts serve and check the generated static pages in isolation. The WebKit run requires `python3 -m playwright install --with-deps webkit`; `WEBKIT_EXECUTABLE_PATH` optionally selects a custom launcher. They cover all eight pages, mobile widths, keyboard navigation, language switching, filters, clipboard feedback, visible ASCII paint, transitions, replay, hidden tabs, resizing, delayed scripts, history and failure recovery. The browser suite also verifies permanent legacy redirects and unchanged dashboard/API access when pointed at the Next.js server. Animation checks cover loading, reloading and navigation with reduced motion enabled.
+
+## Existing application configuration
+
+The dashboard/authentication configuration remains in `.env.example`. Public portfolio pages need no secrets. Authenticated dashboard operation uses the existing auth-server, client, redirect and API-key bindings supplied by the hosting environment; these are not embedded in the portfolio.
+
+See [the .cat notes](docs/cat-domain.md) for the supplied registration policy and Catalan content implementation. Canonical portfolio URLs remain on `https://kyro.cat`.

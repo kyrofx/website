@@ -1,0 +1,106 @@
+[
+  {
+    "slug": "team-254", "kind": "frc", "year": "2026",
+    "link": "https://www.team254.com/frc/2026/",
+    "en": {
+      "name": "Team 254",
+      "intro": "I led electrical integration for Team 254’s competition robots and went on to serve as technical lead and team president. In my final season, our robot Overload won the Curie Division with its alliance and reached the Einstein playoffs at the FIRST Championship.",
+      "heading": "inside the robot",
+      "detail": "Our robots ran more than 20 brushless motors from a 12 V system and used multiple CAN buses for control. I worked with the software team to power and integrate the NVIDIA Jetson vision computer, and traced electrical and communication faults during testing.",
+      "link_label": "meet Overload"
+    },
+    "ca": {
+      "name": "Team 254",
+      "intro": "Vaig dirigir la integració elèctrica dels robots de competició del Team 254. Després en vaig assumir la direcció tècnica i, més tard, la presidència. En la meva última temporada, el nostre robot Overload va guanyar la divisió Curie amb la seva aliança i va arribar a les eliminatòries d’Einstein del FIRST Championship.",
+      "heading": "dins del robot",
+      "detail": "Els nostres robots alimentaven més de 20 motors sense escombretes amb un sistema de 12 V i feien servir diversos busos CAN per controlar-los. Vaig treballar amb l’equip de programari per alimentar i integrar l’ordinador de visió NVIDIA Jetson i vaig diagnosticar avaries elèctriques i de comunicació durant les proves.",
+      "link_label": "descobreix Overload"
+    }
+  },
+  {
+    "slug": "vt-cro-canopy", "kind": "electronics", "year": "2026",
+    "link": "https://www.vtcro.org/teams/canopy",
+    "en": {
+      "name": "VT CRO · Canopy",
+      "intro": "At Virginia Tech’s Competitive Robotics Organization, we’re building Canopy, a robot suspended on cables above greenhouse plants. I’m developing the power distribution and controls board that connects the robot’s Jetson Orin Nano Super to the rest of the chassis.",
+      "heading": "power and controls",
+      "detail": "The board manages power, CAN communication and cooling. I coordinate power and signal connections with the other subsystem teams and write test software to check each chassis sensor during bring-up.",
+      "link_label": "explore Canopy"
+    },
+    "ca": {
+      "name": "VT CRO · Canopy",
+      "intro": "A la Competitive Robotics Organization de Virginia Tech desenvolupem Canopy, un robot que es desplaça suspès per cables sobre les plantes d’un hivernacle. M’encarrego del disseny de la placa de distribució d’alimentació i control que connecta el Jetson Orin Nano Super amb la resta del xassís.",
+      "heading": "alimentació i control",
+      "detail": "La placa gestiona l’alimentació, la comunicació per CAN i la refrigeració. Coordino les connexions d’alimentació i de senyal amb els equips dels altres subsistemes i escric programari de prova per comprovar cada sensor del xassís durant la posada en marxa.",
+      "link_label": "descobreix Canopy"
+    }
+  },
+  {
+    "slug": "mrow", "kind": "audio", "year": "2026", "repo": "mrow-vthax14",
+    "en": {
+      "name": "MROW",
+      "intro": "MROW is a team-built DJ console for Raspberry Pi, based on Mixxx. Three physical buttons let the DJ rate the crowd’s response to a track. Those ratings feed the next-song suggestions alongside tempo, musical key and recent plays.",
+      "heading": "at the decks",
+      "detail": "The DJ can browse suggestions with a rotary encoder and load a track onto the idle deck. The console can rank the local library offline, and the DJ decides when the next track starts."
+    },
+    "ca": {
+      "name": "MROW",
+      "intro": "MROW és una consola de DJ per a Raspberry Pi que vam desenvolupar en equip a partir de Mixxx. Amb tres botons físics, el DJ indica com ha reaccionat el públic a una peça. El sistema combina aquesta valoració amb el tempo, la tonalitat i les peces recents per suggerir la següent.",
+      "heading": "a la cabina",
+      "detail": "El DJ pot recórrer els suggeriments amb un comandament giratori i carregar una peça al reproductor lliure. La consola pot ordenar les peces de la biblioteca local sense connexió i el DJ decideix quan comença a sonar la següent."
+    }
+  },
+  {
+    "slug": "fenrir", "kind": "robotics", "year": "2026",
+    "en": {
+      "name": "Fenrir",
+      "intro": "I built a 2D simulator to study how a robot could learn its way around a room. A planner knows the floor plan and finds a route. At each step it saves what the robot could see and which driving command it chose.",
+      "heading": "from route to training data",
+      "detail": "With help from coding agents, I built a PyTorch model to imitate those commands. The two views below come from one planner demonstration. It took the shortest path to the fridge, covering 23 grid cells without a collision. The model trains on the robot’s local view and the recorded commands."
+    },
+    "ca": {
+      "name": "Fenrir",
+      "intro": "Vaig crear un simulador 2D per estudiar com un robot podria aprendre a orientar-se en una habitació. Un planificador coneix el plànol i hi traça una ruta. A cada pas desa què podia veure el robot i quina ordre de conducció ha triat.",
+      "heading": "de la ruta a les dades d’entrenament",
+      "detail": "Amb l’ajuda d’agents de programació, vaig crear un model amb PyTorch per imitar aquestes ordres. Les dues imatges corresponen a una mateixa demostració del planificador. Va seguir la ruta més curta fins a la nevera i va recórrer 23 caselles sense cap col·lisió. El model s’entrena amb les vistes locals del robot i les ordres enregistrades."
+    },
+    "figures": [
+      {"file": "fenrir-route.png", "width": 256, "height": 256,
+       "en": {"caption": "Planner’s route · 24 steps", "alt": "A blue route runs from the lower-right corner, through a doorway and up to the fridge at the top left."},
+       "ca": {"caption": "Ruta del planificador · 24 passos", "alt": "Una línia blava va de l’angle inferior dret fins a la nevera, a dalt a l’esquerra, passant per una porta."}},
+      {"file": "fenrir-view.png", "width": 320, "height": 240,
+       "en": {"caption": "Robot’s view · step 16", "alt": "The robot is marked by a red triangle. Only the walls, door and markers within its field of view appear."},
+       "ca": {"caption": "Vista des del robot · pas 16", "alt": "Un triangle vermell indica la posició del robot. Només hi apareixen els murs, la porta i els marcadors dins el seu camp de visió."}}
+    ]
+  },
+  {
+    "slug": "aegis", "kind": "identity", "year": "2026",
+    "en": {
+      "name": "Aegis",
+      "intro": "Aegis gives my self-hosted apps a shared sign-in. I can sign in once and move between apps, each with its own permissions.",
+      "heading": "account controls",
+      "detail": "The TypeScript server uses OpenID Connect. A React dashboard lets users review active sessions and revoke a sign-in. Administrators use it to register apps and manage invitations."
+    },
+    "ca": {
+      "name": "Aegis",
+      "intro": "Amb Aegis, les aplicacions que allotjo comparteixen un inici de sessió. Puc iniciar sessió una vegada i passar d’una aplicació a una altra, cadascuna amb els seus permisos.",
+      "heading": "gestió dels comptes",
+      "detail": "El servidor, escrit en TypeScript, fa servir OpenID Connect. Des d’un tauler en React, els usuaris poden consultar les sessions obertes i revocar-les. Els administradors hi poden registrar aplicacions i gestionar invitacions."
+    }
+  },
+  {
+    "slug": "ambient-light", "kind": "electronics", "year": "2026",
+    "en": {
+      "name": "Ambient Light",
+      "intro": "I’m designing a USB-C light around an ESP32-C3. Separate RGB and tunable-white LED channels will let me pick a colour or dial the white light from warm to cool over the network.",
+      "heading": "on the schematic",
+      "detail": "I’m drawing the power input, microcontroller and LED drivers on separate schematic sheets. The ESP32 sets the duty cycle for each channel and MOSFETs switch the current through the LEDs."
+    },
+    "ca": {
+      "name": "Ambient Light",
+      "intro": "Estic dissenyant un llum amb alimentació USB-C i un ESP32-C3. L’objectiu és ajustar per xarxa tant el color com la temperatura del blanc, amb canals LED separats per als colors RGB i el blanc regulable.",
+      "heading": "disseny de l’esquema",
+      "detail": "Estic dibuixant l’entrada d’alimentació, el microcontrolador i els circuits de control dels LED en fulls d’esquema separats. L’ESP32 fixa el cicle de treball de cada canal i els MOSFET commuten el corrent dels LED."
+    }
+  }
+]
